@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152c">
+  <meta name="description" content="Discover Android apps and games on AppGalaxy.">
+  <title>AppGalaxy — Apps & Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AppGalaxy home"><span class="brand-mark">✦</span><span>App<span>Galaxy</span></span></a>
+    <nav class="desktop-nav"><a class="active" href="#discover">Discover</a><a href="#apps">Apps</a><a href="#games">Games</a><a href="#categories">Categories</a></nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☼</button>
+      <button class="outline-btn" id="loginBtn">Log in</button>
+      <button class="primary-btn small" id="signupBtn">Sign up</button>
+      <button class="avatar hidden" id="profileBtn" title="Account">U</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> YOUR ANDROID UNIVERSE</div>
+        <h1>Find your next<br><span>favorite app.</span></h1>
+        <p>Explore apps and games picked for your everyday life. Discover something brilliant.</p>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search apps, games, tools..." autocomplete="off"><kbd>⌘ K</kbd></div>
+        <div class="hero-meta"><span>✦ Curated discoveries</span><span>◈ New releases</span><span>⬇ Easy downloads</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="planet"><span>✦</span></div>
+        <div class="float-card float-one"><b>◈</b><span><strong>Discover</strong><small>Something new</small></span></div>
+        <div class="float-card float-two"><b>⬇</b><span><strong>Ready to install</strong><small>Your next favorite</small></span></div>
+        <div class="spark s1">✧</div><div class="spark s2">✦</div><div class="spark s3">✧</div>
+      </div>
+    </section>
+
+    <section class="category-section" id="categories">
+      <div class="section-heading"><div><span class="eyebrow">BROWSE YOUR WAY</span><h2>Explore categories</h2></div><button class="text-btn" id="clearFilter">View all apps ↗</button></div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-chip selected" data-category="All"><span>✦</span> All</button>
+        <button class="category-chip" data-category="Tools"><span>⚙</span> Tools</button>
+        <button class="category-chip" data-category="Education"><span>▤</span> Education</button>
+        <button class="category-chip" data-category="Entertainment"><span>▶</span> Entertainment</button>
+        <button class="category-chip" data-category="Social"><span>◎</span> Social</button>
+        <button class="category-chip" data-category="Photography"><span>▧</span> Photography</button>
+        <button class="category-chip" data-category="Technology"><span>⌘</span> Technology</button>
+        <button class="category-chip" data-category="Games"><span>♜</span> Games</button>
+      </div>
+    </section>
+
+    <section class="listing-section" id="apps">
+      <div class="section-heading"><div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Popular apps</h2></div><span class="section-note" id="resultCount">Loading apps...</span></div>
+      <div class="app-grid" id="appGrid"><div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">✦</div><h3>No apps found yet</h3><p>Try another search or check back soon for new discoveries.</p></div>
+    </section>
+
+    <section class="listing-section" id="games">
+      <div class="section-heading"><div><span class="eyebrow">LEVEL UP YOUR FREE TIME</span><h2>Trending games</h2></div><a class="text-btn" href="#apps" id="gamesLink">Explore all ↗</a></div>
+      <div class="app-grid compact" id="gameGrid"><div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div></div>
+    </section>
+
+    <section class="cta-banner">
+      <div><span class="eyebrow">GOT SOMETHING GREAT?</span><h2>Build the next big thing.</h2><p>App developers can share their creations with the AppGalaxy community.</p></div>
+      <a href="mailto:hello@appgalaxy.example" class="light-btn">Get in touch ↗</a>
+      <div class="cta-star">✦</div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">✦</span><span>App<span>Galaxy</span></span></a><p>Discover. Download. Enjoy.</p><span>© <span id="year"></span> AppGalaxy</span></footer>
+
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal">
+      <button class="modal-close" data-close="authModal">×</button>
+      <div class="modal-brand">✦ AppGalaxy</div><h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Sign in to save your favorite apps.</p>
+      <form id="authForm"><label id="nameField" class="hidden">Name<input id="authName" type="text" placeholder="Your name"></label><label>Email address<input id="authEmail" type="email" required placeholder="you@example.com"></label><label>Password<input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters"></label><button class="primary-btn full" id="authSubmit">Log in</button></form>
+      <p class="switch-auth" id="switchAuth">New to AppGalaxy? <button type="button" class="text-btn" id="switchAuthBtn">Create account</button></p>
+      <p class="form-message" id="authMessage"></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal detail-modal"><button class="modal-close" data-close="detailModal">×</button><div id="detailContent"></div></div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal admin-modal"><button class="modal-close" data-close="adminModal">×</button>
+      <div class="admin-head"><div><span class="eyebrow">OWNER WORKSPACE</span><h2>Admin dashboard</h2></div><span class="admin-pill">● Secure session</span></div>
+      <form id="appForm" class="admin-form">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <label>App / game name<input id="appName" required placeholder="e.g. Galaxy Notes"></label>
+          <label>Developer<input id="developer" required placeholder="Developer name"></label>
+          <label>Type<select id="kind"><option>Apps</option><option>Games</option></select></label>
+          <label>Category<select id="category"><option>Tools</option><option>Education</option><option>Entertainment</option><option>Social</option><option>Photography</option><option>Technology</option><option>Games</option><option>Other</option></select></label>
+          <label>Version<input id="version" placeholder="1.0.0"></label>
+          <label>APK size<input id="apkSize" placeholder="25 MB"></label>
+          <label>Android requirement<input id="androidReq" placeholder="Android 8.0+"></label>
+          <label>App icon (PNG/JPG/WEBP)<input id="iconFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <label>APK file<input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive"></label>
+          <label class="span-2">Short description<input id="shortDesc" maxlength="160" placeholder="A quick description"></label>
+          <label class="span-2">Full description<textarea id="description" rows="3" placeholder="Describe the app..."></textarea></label>
+          <label class="span-2">What's new<textarea id="releaseNotes" rows="2" placeholder="Latest updates..."></textarea></label>
+        </div>
+        <div class="admin-actions"><button class="primary-btn" type="submit" id="saveAppBtn">Save app</button><button class="outline-btn" type="button" id="resetAppForm">Clear form</button></div>
+        <p class="form-message" id="adminMessage"></p>
+      </form>
+      <div class="admin-list-head"><h3>Published & draft apps</h3><button class="text-btn" id="refreshAdmin">Refresh ↻</button></div>
+      <div id="adminList" class="admin-list">Sign in with your owner account to manage listings.</div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
